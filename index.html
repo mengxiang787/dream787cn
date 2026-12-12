@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>梦想787_dream787</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+            color: #eee;
+            min-height: 100vh;
+        }
+
+        
+        .header {
+            background: rgb(151, 255, 255);
+            backdrop-filter: blur(10px);
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgb(0, 0, 0);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 28px;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            font-weight: 500;
+            background: linear-gradient(90deg, #000000, #000000);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-sub {
+            font-size: 12px;
+            color: #000000;
+            margin-top: 2px;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-icon {
+            background: rgba(0, 21, 255, 0.297);
+            border: 1px solid rgb(0, 0, 0);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-icon:hover {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        /* 主栏卡片 —— 复刻参考 panel */
+        .panel {
+            background: #ffffff;
+            border: 1px solid rgb(0, 0, 0);
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 顶部 logo 图片 */
+        .main-logo {
+            width: 200px;
+            height: 200px;
+            object-fit: contain;
+            margin: 20px 0 30px;
+        }
+
+        /* 主栏按钮 —— 复刻参考 send-btn 渐变 */
+        .nav-btn {
+            display: block;
+            width: 100%;
+            max-width: 420px;
+            padding: 14px 28px;
+            margin-bottom: 18px;
+            background: linear-gradient(135deg, #00d5ff, #ffbaba);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .nav-btn:last-child { margin-bottom: 0; }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.3);
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .header { flex-direction: column; gap: 12px; }
+            .nav-btn { white-space: normal; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部栏 -->
+    <div class="header">
+        <div class="header-left">
+            <span class="logo">- ( ❤- ❤)つロ</span>
+            <div>
+                <h1>梦想787_dream787</h1>
+                <div class="header-sub">dream 787 studio</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主内容 -->
+    <div class="container">
+        <div class="panel">
+            <!-- 最上部 logo 图片 -->
+            <img src="iconlogo1.png" alt="梦想787 Logo" class="main-logo">
+
+            <!-- 两个按钮，分别连接两个超链接 -->
+            <a class="nav-btn" href="https://dream787cn.localhost.cc/dream787">梦想787个人介绍</a>
+            <a class="nav-btn" href="https://dream787cn.localhost.cc/dream787studio">dream787studio</a>
+        </div>
+    </div>
+</body>
+</html>
