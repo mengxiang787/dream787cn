@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>梦想787个人介绍</title>
+    <style>
+        @font-face {
+            font-family: 'Smiley Sans';
+            src: url('https://gitcode.com/gh_mirrors/smi/smiley-sans/raw/branch/main/src/SmileySans.woff2') format('woff2');
+            font-display: swap;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #000000;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            width: 100%;
+            background: rgb(151, 255, 255);
+            backdrop-filter: blur(10px);
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .header-mark { font-size: 20px; font-weight: bold; }
+
+        .header-title {
+            font-family: 'Smiley Sans', sans-serif;
+            font-size: 24px;
+            color: #000000;
+            letter-spacing: 1px;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 48px 20px;
+        }
+
+        .panel {
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 48px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            max-width: 1040px;
+            width: 100%;
+        }
+
+        .logo-img { width: 180px; height: auto; border-radius: 12px; }
+
+        .intro-text {
+            width: 100%;
+            margin-top: 28px;
+            color: #000000;
+            font-size: 15px;
+            line-height: 1.7;
+            text-align: center;
+            user-select: none;
+        }
+
+        .section-spacer { height: 40px; width: 100%; }
+
+        .section { width: 100%; text-align: center; }
+
+        .section-title {
+            font-family: 'Smiley Sans', sans-serif;
+            font-size: 30px;
+            color: #000000;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .section-content {
+            width: 100%;
+            color: #000000;
+            font-size: 15px;
+            line-height: 1.7;
+            text-align: center;
+            user-select: none;
+            white-space: pre-line;
+        }
+
+        .note-gray {
+            width: 100%;
+            text-align: center;
+            color: #999999;
+            font-size: 14px;
+            margin-top: 20px;
+            user-select: none;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            width: 100%;
+            margin-top: 20px;
+            align-items: stretch;
+        }
+
+        .card {
+            position: relative;
+            aspect-ratio: 1100 / 800;
+            background: #FFFFFF;
+            border: 2px solid #000000;
+            border-radius: 18px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+        }
+
+        .card-img {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; }
+
+        .card-title {
+            width: 100%;
+            font-family: 'Smiley Sans', sans-serif;
+            font-weight: bold;
+            font-size: 18px;
+            color: #000000;
+            text-align: center;
+            margin-bottom: 6px;
+        }
+
+        .card-desc {
+            width: 100%;
+            font-size: 14px;
+            color: #444444;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        footer {
+            width: 100%;
+            background: rgb(151, 255, 255);
+            padding: 20px 24px;
+            text-align: center;
+            font-family: 'Smiley Sans', sans-serif;
+            min-height: 64px;
+        }
+
+        @media (max-width: 520px) {
+            .panel { padding: 32px 20px; }
+            .logo-img { width: 140px; }
+            .header-title { font-size: 20px; }
+            .section-title { font-size: 24px; }
+            .card-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <span class="header-mark">💠</span>
+        <span class="header-title">梦想787个人介绍</span>
+    </header>
+
+    <main>
+        <div class="panel">
+            <img src="iconlogo1.png" alt="Logo" class="logo-img">
+
+            <div class="intro-text">我的身份：11岁小学生、个人开发者、哔哩哔哩知识区UP主、phi BA simpleplanes sfs mc玩家</div>
+
+            <div class="section-spacer"></div>
+
+            <section class="section">
+                <h2 class="section-title">我做了什么</h2>
+            </section>
+
+            <div class="section-spacer"></div>
+
+            <section class="section">
+                <h2 class="section-title">我的主页</h2>
+                <div class="card-grid">
+                    <a class="card" href="https://m.bilibili.com/space/53452878?plat_id=1&share_from=space&share_medium=android&share_plat=android&share_session_id=12a000c7-ecdf-489f-9fea-230b57ffc5dc&share_source=GENERIC&share_tag=s_i&timestamp=1797069566&unique_k=xD5KLXS" target="_blank" rel="noopener">
+                        <div class="card-img"><img src="img_bilibili.png" alt="bilibili"></div>
+                        <div class="card-title">bilibili</div>
+                        <div class="card-desc">航空科普账号</div>
+                    </a>
+                    <a class="card" href="https://play.airain.net/space/66278" target="_blank" rel="noopener">
+                        <div class="card-img"><img src="img_oyplay.png" alt="OY！play"></div>
+                        <div class="card-title">OY！play</div>
+                        <div class="card-desc">发布游戏的账号</div>
+                    </a>
+                </div>
+                <div class="note-gray">我在网上的的两个身份be like</div>
+            </section>
+
+            <div class="section-spacer"></div>
+
+            <section class="section">
+                <h2 class="section-title">下载我的东西</h2>
+                <div class="card-grid">
+                    <a class="card" href="https://play.airain.net/games/446?source=profile" target="_blank" rel="noopener">
+                        <div class="card-img"><img src="img_parkoro.png" alt="Parkoro"></div>
+                        <div class="card-title">Parkoro</div>
+                        <div class="card-desc">我正式发布的第一款游戏</div>
+                    </a>
+                    <a class="card" href="https://pan.quark.cn/s/258ad03d1c45" target="_blank" rel="noopener">
+                        <div class="card-img"><img src="img_svai.png" alt="SVai"></div>
+                        <div class="card-title">SVai</div>
+                        <div class="card-desc">本地部署AI，仅限Windows</div>
+                    </a>
+                </div>
+                <div class="note-gray">我拿得出手的项目都在这里了！</div>
+            </section>
+
+            <div class="section-spacer"></div>
+
+            <section class="section">
+                <h2 class="section-title">如何联系我</h2>
+                <div class="section-content">
+QQ：3626723613
+
+</div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+    </footer>
+
+</body>
+</html>
