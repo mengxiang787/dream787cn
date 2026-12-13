@@ -11,14 +11,10 @@
             font-display: swap;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+            background: #ffffff;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             color: #000000;
             min-height: 100vh;
@@ -29,7 +25,6 @@
         header {
             width: 100%;
             background: rgb(151, 255, 255);
-            backdrop-filter: blur(10px);
             padding: 16px 24px;
             display: flex;
             align-items: center;
@@ -39,13 +34,10 @@
             top: 0;
             z-index: 10;
         }
-
         .header-mark { font-size: 20px; font-weight: bold; }
-
         .header-title {
             font-family: 'Smiley Sans', sans-serif;
             font-size: 24px;
-            color: #000000;
             letter-spacing: 1px;
         }
 
@@ -74,43 +66,39 @@
         .intro-text {
             width: 100%;
             margin-top: 28px;
-            color: #000000;
             font-size: 15px;
             line-height: 1.7;
             text-align: center;
-            user-select: none;
         }
 
         .section-spacer { height: 40px; width: 100%; }
 
-        .section { width: 100%; text-align: center; }
+        /* --- 核心渐显动画代码 --- */
+        .fade-in-section {
+            opacity: 0 !important;
+            transform: translateY(40px) !important;
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out !important;
+            width: 100%;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        .section { text-align: center; }
 
         .section-title {
             font-family: 'Smiley Sans', sans-serif;
             font-size: 30px;
-            color: #000000;
             letter-spacing: 1px;
             margin-bottom: 16px;
-            text-align: center;
         }
 
-        .section-content {
-            width: 100%;
-            color: #000000;
-            font-size: 15px;
-            line-height: 1.7;
-            text-align: center;
-            user-select: none;
-            white-space: pre-line;
-        }
+        .section-content { font-size: 15px; line-height: 1.7; white-space: pre-line; }
 
         .story-text {
-            width: 100%;
-            color: #000000;
             font-size: 15px;
             line-height: 1.9;
-            text-align: center;
-            user-select: none;
             white-space: pre-line;
             margin-top: 12px;
         }
@@ -122,16 +110,11 @@
             height: auto;
             margin: 18px auto 6px;
             border-radius: 12px;
+            background: #f0f0f0; /* 图片没加载出来时的占位色 */
+            min-height: 100px; /* 防止图片没加载导致页面太短 */
         }
 
-        .note-gray {
-            width: 100%;
-            text-align: center;
-            color: #999999;
-            font-size: 14px;
-            margin-top: 20px;
-            user-select: none;
-        }
+        .note-gray { color: #999999; font-size: 14px; margin-top: 20px; }
 
         .card-grid {
             display: grid;
@@ -154,10 +137,8 @@
             align-items: center;
             text-decoration: none;
             color: inherit;
-            cursor: pointer;
             transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
-
         .card:hover {
             transform: translateY(-3px);
             box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
@@ -172,35 +153,41 @@
             border-radius: 10px;
             overflow: hidden;
             margin-bottom: 14px;
+            background: #f0f0f0;
         }
         .card-img img { width: 100%; height: 100%; object-fit: cover; }
 
         .card-title {
-            width: 100%;
             font-family: 'Smiley Sans', sans-serif;
             font-weight: bold;
             font-size: 18px;
-            color: #000000;
-            text-align: center;
             margin-bottom: 6px;
         }
-
-        .card-desc {
-            width: 100%;
-            font-size: 14px;
-            color: #444444;
-            text-align: center;
-            line-height: 1.5;
-        }
+        .card-desc { font-size: 14px; color: #444444; line-height: 1.5; }
 
         footer {
             width: 100%;
             background: rgb(151, 255, 255);
-            padding: 20px 24px;
-            text-align: center;
+            padding: 56px 24px;
             font-family: 'Smiley Sans', sans-serif;
-            min-height: 64px;
+            display: flex;
+            align-items: center;
         }
+        .footer-text { width: 70%; font-size: 16px; line-height: 2.0; text-align: left; }
+        .footer-link { color: #1a56db; text-decoration: underline; }
+        .footer-nav {
+            width: 30%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 10px;
+            text-align: right;
+        }
+        .footer-nav a { color: #000000; text-decoration: none; font-size: 16px; line-height: 1.6; }
+        .footer-nav a:hover { text-decoration: underline; }
+
+        .section { scroll-margin-top: 80px; }
 
         @media (max-width: 520px) {
             .panel { padding: 32px 20px; }
@@ -226,7 +213,7 @@
 
             <div class="section-spacer"></div>
 
-            <section class="section">
+            <section class="section fade-in-section" id="s1">
                 <h2 class="section-title">我做了什么</h2>
                 <div class="story-text">1：B站航空科普知识区UP主，视频详情↓，主页链接见板块2</div>
                 <img class="story-img" src="1.png" alt="1.png">
@@ -244,10 +231,10 @@
 
             <div class="section-spacer"></div>
 
-            <section class="section">
+            <section class="section fade-in-section" id="s2">
                 <h2 class="section-title">我的主页</h2>
                 <div class="card-grid">
-                    <a class="card" href="https://m.bilibili.com/space/53452878?plat_id=1&share_from=space&share_medium=android&share_plat=android&share_session_id=12a000c7-ecdf-489f-9fea-230b57ffc5dc&share_source=GENERIC&share_tag=s_i&timestamp=1797069566&unique_k=xD5KLXS" target="_blank" rel="noopener">
+                    <a class="card" href="https://m.bilibili.com/space/53452878" target="_blank" rel="noopener">
                         <div class="card-img"><img src="img_bilibili.png" alt="bilibili"></div>
                         <div class="card-title">bilibili</div>
                         <div class="card-desc">航空科普账号</div>
@@ -263,7 +250,7 @@
 
             <div class="section-spacer"></div>
 
-            <section class="section">
+            <section class="section fade-in-section" id="s3">
                 <h2 class="section-title">下载我的东西</h2>
                 <div class="card-grid">
                     <a class="card" href="https://play.airain.net/games/446?source=profile" target="_blank" rel="noopener">
@@ -282,18 +269,51 @@
 
             <div class="section-spacer"></div>
 
-            <section class="section">
+            <section class="section fade-in-section" id="s4">
                 <h2 class="section-title">如何联系我</h2>
                 <div class="section-content">
 QQ：3626723613
-
-</div>
+                </div>
             </section>
         </div>
     </main>
 
     <footer>
+        <div class="footer-text">&copy; 2026 Dream787Studio<br>
+<a class="footer-link" href="https://m.bilibili.com/space/53452878" target="_blank" rel="noopener">bilibili</a> | <a class="footer-link" href="https://play.airain.net/space/66278" target="_blank" rel="noopener">OY! play</a> | <br>
+Enjoy the blue sky,chase your dreams<br>
+Based in GZ (CAN) | CN-GD</div>
+        <nav class="footer-nav">
+            <a href="#s1">我做了什么</a>
+            <a href="#s2">我的主页</a>
+            <a href="#s3">下载我的东西</a>
+            <a href="#s4">如何联系我</a>
+        </nav>
     </footer>
 
+    <!-- 脚本放在最底部，确保 DOM 加载完毕后执行 -->
+    <script>
+        window.addEventListener('load', function() {
+            var sections = document.querySelectorAll('.fade-in-section');
+            
+            // 兼容性极好的原生监听器
+            var checkScroll = function() {
+                for (var i = 0; i < sections.length; i++) {
+                    var section = sections[i];
+                    var rect = section.getBoundingClientRect();
+                    // 如果元素的顶部小于窗口高度的 85%（即进入了视口）
+                    if (rect.top < window.innerHeight * 0.85) {
+                        section.classList.add('is-visible');
+                    }
+                }
+            };
+
+            // 初始检查一次
+            checkScroll();
+
+            // 监听滚动事件
+            window.addEventListener('scroll', checkScroll);
+        });
+    </script>
 </body>
 </html>
